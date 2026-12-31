@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект по математическому анализу (88 вопросов)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button id="menuToggle" class="icon-btn mobile-only" aria-label="Открыть оглавление" title="Оглавление">
+        ☰
+      </button>
+      <div class="brand">
+        <span class="brand-title">Математический анализ</span>
+        <span class="brand-sub">Экзаменационный конспект · 88 вопросов</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="viewModeBtn" class="pill-btn" title="Показать один вопрос или все вопросы">
+          Все вопросы
+        </button>
+        <button id="printBtn" class="icon-btn" title="Печать / Сохранить в PDF" aria-label="Печать">
+          🖨
+        </button>
+        <button id="themeBtn" class="icon-btn" title="Переключить тему" aria-label="Тема">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-head">
+          <input id="searchInput" type="search" placeholder="Поиск по вопросам и тексту..." autocomplete="off">
+          <div class="filters" role="tablist" aria-label="Фильтр вопросов">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="filled">Готовые</button>
+            <button class="filter-btn" data-filter="empty">Пустые</button>
+            <button class="filter-btn" data-filter="learned">Выучено</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>Заполнено: <strong id="filledCount">0</strong>/88</span>
+              <span>Выучено: <strong id="learnedCount">0</strong>/88</span>
+            </div>
+            <div class="progress-bar">
+              <div id="filledBar" class="progress-fill filled"></div>
+              <div id="learnedBar" class="progress-fill learned"></div>
+            </div>
+          </div>
+        </div>
+        <nav id="toc" class="toc" aria-label="Оглавление"></nav>
+      </aside>
+
+      <div id="sidebarBackdrop" class="backdrop"></div>
+
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+
+  <!-- KaTeX -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Data registry & section files -->
+  <script>window.NOTES_CONTENT = {};</script>
+  <script src="data/sections.js"></script>
+  <script src="data/s1_sets.js"></script>
+  <script src="data/s2_complex.js"></script>
+  <script src="data/s3_limits.js"></script>
+  <script src="data/s4_diff.js"></script>
+  <script src="data/s5_indef_int.js"></script>
+  <script src="data/s6_def_int.js"></script>
+
+  <!-- App logic -->
+  <script src="app.js"></script>
+</body>
+</html>
