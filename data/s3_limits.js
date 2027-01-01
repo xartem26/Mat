@@ -139,3 +139,384 @@ Object.assign(window.NOTES_CONTENT, {
 </details>
 `
 });
+Object.assign(window.NOTES_CONTENT, {
+  13: String.raw`
+<ul>
+  <li><strong>Монотонные последовательности:</strong> последовательность $\{a_n\}$ называется:
+    <ul>
+      <li><em>возрастающей</em>, если $\forall n \in \mathbb{N}\colon a_{n+1} \gt a_n$ (<em>неубывающей</em>, если $a_{n+1} \ge a_n$);</li>
+      <li><em>убывающей</em>, если $\forall n \in \mathbb{N}\colon a_{n+1} \lt a_n$ (<em>невозрастающей</em>, если $a_{n+1} \le a_n$).</li>
+    </ul>
+    Все такие последовательности называются <em>монотонными</em> (возрастающие и убывающие — <em>строго монотонными</em>).
+  </li>
+  <li><strong>Ограниченность множества $X \subset \mathbb{R}$:</strong>
+    <ul>
+      <li>$X$ <em>ограничено сверху</em>, если $\exists M \in \mathbb{R}\; \forall x \in X\colon x \le M$ ($M$ — верхняя граница);</li>
+      <li>$X$ <em>ограничено снизу</em>, если $\exists m \in \mathbb{R}\; \forall x \in X\colon x \ge m$ ($m$ — нижняя граница).</li>
+    </ul>
+  </li>
+  <li><strong>Точные грани:</strong>
+    <ul>
+      <li><em>Точная верхняя грань</em> $M_0 = \sup X$ — наименьшая из всех верхних границ. Характеристическое свойство:
+        $$M_0 = \sup X \iff 1)\;\forall x \in X\colon x \le M_0; \quad 2)\;\forall \varepsilon \gt 0\;\exists x_\varepsilon \in X\colon x_\varepsilon \gt M_0 - \varepsilon.$$
+      </li>
+      <li><em>Точная нижняя грань</em> $m_0 = \inf X$ — наибольшая из всех нижних границ. Характеристическое свойство:
+        $$m_0 = \inf X \iff 1)\;\forall x \in X\colon x \ge m_0; \quad 2)\;\forall \varepsilon \gt 0\;\exists x_\varepsilon \in X\colon x_\varepsilon \lt m_0 + \varepsilon.$$
+      </li>
+    </ul>
+    <em>Принцип полноты:</em> всякое непустое ограниченное сверху (снизу) множество в $\mathbb{R}$ имеет $\sup$ ($\inf$).
+  </li>
+  <li><strong>Теоремы о пределе монотонной последовательности (теоремы Вейерштрасса):</strong>
+    <ol>
+      <li>Всякая <strong>неубывающая</strong> (в частности, возрастающая) и <strong>ограниченная сверху</strong> последовательность $\{a_n\}$ сходится, причём $\lim\limits_{n \to \infty} a_n = \sup\{a_n\}$. Если она не ограничена сверху, то $\lim\limits_{n \to \infty} a_n = +\infty$.</li>
+      <li>Всякая <strong>невозрастающая</strong> (в частности, убывающая) и <strong>ограниченная снизу</strong> последовательность $\{a_n\}$ сходится, причём $\lim\limits_{n \to \infty} a_n = \inf\{a_n\}$. Если она не ограничена снизу, то $\lim\limits_{n \to \infty} a_n = -\infty$.</li>
+    </ol>
+    <em>Кратко:</em> всякая монотонная ограниченная последовательность сходится.
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Доказательство (для неубывающей ограниченной сверху последовательности)</summary>
+  <p>Пусть $\{a_n\}$ не убывает и ограничена сверху. Тогда множество $X = \{a_1, a_2, \dots\}$ имеет точную верхнюю грань $M_0 = \sup X$. Зафиксируем произвольное $\varepsilon \gt 0$.</p>
+  <p>По второму свойству $\sup$ найдётся элемент $a_N \in X$ такой, что $a_N \gt M_0 - \varepsilon$. Так как последовательность не убывает, для всех $n \gt N$ имеем $a_n \ge a_N$, а по первому свойству $\sup$ всегда $a_n \le M_0$. Получаем:</p>
+  $$M_0 - \varepsilon \lt a_N \le a_n \le M_0 \lt M_0 + \varepsilon \implies |a_n - M_0| \lt \varepsilon \quad (\forall n \gt N).$$
+  <p>Следовательно, $\lim\limits_{n \to \infty} a_n = M_0 = \sup\{a_n\}$. Для невозрастающей ограниченной снизу доказательство аналогично через $\inf$.</p>
+</details>
+<details class="note-details">
+  <summary>Пример</summary>
+  <p>Последовательность $a_n = 1 - \dfrac{1}{n}$ возрастает ($a_{n+1} - a_n = \dfrac{1}{n(n+1)} \gt 0$) и ограничена сверху ($a_n \lt 1$). По теореме она сходится, причём $\lim\limits_{n \to \infty} a_n = \sup\{a_n\} = 1$.</p>
+</details>
+`,
+
+  14: String.raw`
+<ul>
+  <li><strong>Рассматриваемая последовательность:</strong>
+    $$a_n = \left(1 + \frac{1}{n}\right)^n, \qquad n \in \mathbb{N}.$$
+  </li>
+  <li><strong>Основные свойства $\{a_n\}$:</strong>
+    <ol>
+      <li>Последовательность $\{a_n\}$ строго возрастает ($a_{n+1} \gt a_n$ для всех $n \in \mathbb{N}$);</li>
+      <li>Последовательность $\{a_n\}$ ограничена: $2 \le a_n \lt 3$ для всех $n \in \mathbb{N}$.</li>
+    </ol>
+  </li>
+  <li><strong>Определение числа $e$:</strong> по теореме о пределе монотонной ограниченной последовательности $\{a_n\}$ имеет конечный предел. Этот предел обозначают буквой $e$ (число Эйлера, основание натурального логарифма $\ln x = \log_e x$):
+    $$\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e \approx 2{,}718282 \qquad (2 \lt e \lt 3).$$
+    Число $e$ иррациональное (и трансцендентное).
+  </li>
+  <li><strong>Обобщение (для вычисления пределов вида $[1^\infty]$):</strong> если последовательность $\{A_n\}$ бесконечно большая ($A_n \to \infty$, в том числе $A_n \to -\infty$), то
+    $$\lim_{n \to \infty} \left(1 + \frac{1}{A_n}\right)^{A_n} = e.$$
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Доказательство ограниченности и возрастания (по биному Ньютона)</summary>
+  <p>Разложим $a_n$ по формуле бинома Ньютона ($n \ge 2$):</p>
+  $$a_n = \sum_{k=0}^{n} C_n^k \frac{1}{n^k} = 1 + 1 + \sum_{k=2}^{n} \frac{n(n-1)\cdots(n-k+1)}{k!\,n^k} = 2 + \sum_{k=2}^{n} \frac{1}{k!}\left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right)\cdots\left(1 - \frac{k-1}{n}\right).$$
+  <p><strong>1. Возрастание:</strong> при переходе от $n$ к $n + 1$ каждый множитель вида $\left(1 - \dfrac{j}{n}\right)$ увеличивается (так как $\dfrac{j}{n+1} \lt \dfrac{j}{n}$), и в сумме добавляется ещё одно положительное слагаемое при $k = n + 1$. Значит, $a_{n+1} \gt a_n$.</p>
+  <p><strong>2. Ограниченность сверху:</strong> каждая скобка меньше $1$, а при $k \ge 2$ верно $k! = 1\cdot 2\cdot 3\cdots k \ge 2^{k-1}$, откуда $\dfrac{1}{k!} \le \dfrac{1}{2^{k-1}}$. Суммируя геометрическую прогрессию (знаменатель $q = \frac{1}{2}$), получаем:</p>
+  $$a_n \lt 2 + \sum_{k=2}^{n} \frac{1}{2^{k-1}} = 2 + \frac{\frac{1}{2}\left(1 - \frac{1}{2^{n-1}}\right)}{1 - \frac{1}{2}} = 2 + 1 - \frac{1}{2^{n-1}} \lt 3.$$
+  <p>При $n = 1$ имеем $a_1 = 2 \lt 3$. Значит, $2 \le a_n \lt 3$ для всех $n \in \mathbb{N}$.</p>
+</details>
+<details class="note-details">
+  <summary>Пример: раскрытие неопределённости $[1^\infty]$</summary>
+  <p>Выделяем в скобке вид $1 + \dfrac{1}{A_n}$ и подгоняем показатель степени под $A_n$:</p>
+  $$\lim_{n \to \infty} \left(\frac{n + 2}{n - 1}\right)^{2n} = \lim_{n \to \infty} \left(1 + \frac{3}{n - 1}\right)^{2n} = \lim_{n \to \infty} \left[\left(1 + \frac{1}{\frac{n - 1}{3}}\right)^{\frac{n - 1}{3}}\right]^{\frac{6n}{n - 1}} = e^{\lim\limits_{n \to \infty} \frac{6n}{n - 1}} = e^6.$$
+</details>
+`,
+
+  15: String.raw`
+<ul>
+  <li><strong>Проколотая $\delta$-окрестность точки $x_0$:</strong> множество $\mathring{U}_\delta(x_0) = (x_0 - \delta;\, x_0) \cup (x_0;\, x_0 + \delta) = \{x \in \mathbb{R} \mid 0 \lt |x - x_0| \lt \delta\}$. Предполагается, что функция $f(x)$ определена в некоторой $\mathring{U}(x_0)$ (в самой точке $x_0$ она может быть не определена).</li>
+  <li><strong>Определение предела по Коши (на языке $\varepsilon$–$\delta$):</strong> число $b \in \mathbb{R}$ называется <em>пределом функции $f(x)$ при $x \to x_0$</em> ($\lim\limits_{x \to x_0} f(x) = b$), если
+    $$\forall \varepsilon \gt 0 \;\; \exists \delta = \delta(\varepsilon) \gt 0 \;\; \forall x \in D(f)\colon \;\; 0 \lt |x - x_0| \lt \delta \implies |f(x) - b| \lt \varepsilon.$$
+    <em>На языке окрестностей:</em> $\forall U_\varepsilon(b)\; \exists \mathring{U}_\delta(x_0)\; \forall x \in \mathring{U}_\delta(x_0) \cap D(f)\colon f(x) \in U_\varepsilon(b)$.
+  </li>
+  <li><strong>Определение предела по Гейне (на языке последовательностей):</strong> число $b$ называется пределом $f(x)$ при $x \to x_0$, если для любой последовательности $\{x_n\} \subset D(f)$ такой, что $x_n \neq x_0$ и $\lim\limits_{n \to \infty} x_n = x_0$, соответствующая последовательность значений функции сходится к $b$: $\lim\limits_{n \to \infty} f(x_n) = b$.
+    <em>(Определения по Коши и по Гейне эквивалентны.)</em>
+  </li>
+  <li><strong>Отрицание предела (удобно по Гейне):</strong> число $b$ не является пределом, если $\exists \{x_n\}$ ($x_n \neq x_0$, $x_n \to x_0$), для которой $\lim\limits_{n \to \infty} f(x_n) \neq b$ или не существует. Если для двух последовательностей $x_n' \to x_0$ и $x_n'' \to x_0$ пределы $\lim f(x_n')$ и $\lim f(x_n'')$ различны, то $\lim\limits_{x \to x_0} f(x)$ не существует.</li>
+  <li><strong>Односторонние пределы:</strong>
+    <ul>
+      <li><em>Предел слева</em> ($\lim\limits_{x \to x_0 - 0} f(x) = f(x_0 - 0) = b_1$):
+        $$\forall \varepsilon \gt 0 \;\; \exists \delta \gt 0 \;\; \forall x \in D(f)\colon \;\; x_0 - \delta \lt x \lt x_0 \implies |f(x) - b_1| \lt \varepsilon.$$
+      </li>
+      <li><em>Предел справа</em> ($\lim\limits_{x \to x_0 + 0} f(x) = f(x_0 + 0) = b_2$):
+        $$\forall \varepsilon \gt 0 \;\; \exists \delta \gt 0 \;\; \forall x \in D(f)\colon \;\; x_0 \lt x \lt x_0 + \delta \implies |f(x) - b_2| \lt \varepsilon.$$
+      </li>
+    </ul>
+    <strong>Критерий существования предела:</strong> конечный предел $\lim\limits_{x \to x_0} f(x) = b$ существует тогда и только тогда, когда существуют оба односторонних предела и они равны: $f(x_0 - 0) = f(x_0 + 0) = b$.
+  </li>
+  <li><strong>Предел функции на бесконечности:</strong> $\lim\limits_{x \to \infty} f(x) = b$, если
+    $$\forall \varepsilon \gt 0 \;\; \exists M = M(\varepsilon) \gt 0 \;\; \forall x \in D(f)\colon \;\; |x| \gt M \implies |f(x) - b| \lt \varepsilon.$$
+    Для $x \to +\infty$ условие $|x| \gt M$ заменяется на $x \gt M$, для $x \to -\infty$ — на $x \lt -M$.
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Примеры из конспекта: Коши и Гейне</summary>
+  <ol>
+    <li><strong>По Коши:</strong> доказать $\lim\limits_{x \to -1} (2x - 1) = -3$. Зафиксируем $\varepsilon \gt 0$:
+      $$|(2x - 1) - (-3)| = |2x + 2| = 2|x + 1| \lt \varepsilon \iff |x - (-1)| \lt \frac{\varepsilon}{2}.$$
+      Берём $\delta = \dfrac{\varepsilon}{2} \gt 0$: для всех $0 \lt |x - (-1)| \lt \delta$ выполняется $|(2x - 1) - (-3)| \lt \varepsilon$, что и требовалось.
+    </li>
+    <li><strong>По Гейне (и односторонним пределам):</strong> доказать, что $\lim\limits_{x \to 0} \operatorname{sign} x$ не существует. Возьмём $x_n' = \dfrac{1}{n} \to 0$: $f(x_n') = 1 \to 1$ (это же предел справа $f(0 + 0) = 1$). Возьмём $x_n'' = -\dfrac{1}{n} \to 0$: $f(x_n'') = -1 \to -1$ (предел слева $f(0 - 0) = -1$). Так как $1 \neq -1$, предела в точке $x_0 = 0$ не существует.</li>
+  </ol>
+</details>
+`,
+
+  16: String.raw`
+<ul>
+  <li>Пусть функция $f(x)$ имеет в точке $x_0$ конечный предел $\lim\limits_{x \to x_0} f(x) = b \in \mathbb{R}$. Тогда выполнены свойства:
+    <ol>
+      <li><strong>Единственность предела:</strong> если предел функции в точке $x_0$ существует, то он единственен.</li>
+      <li><strong>Локальная ограниченность:</strong> функция $f(x)$ ограничена в некоторой проколотой окрестности точки $x_0$, то есть
+        $$\exists \delta \gt 0 \;\; \exists C \gt 0 \;\; \forall x \in \mathring{U}_\delta(x_0) \cap D(f)\colon \;\; |f(x)| \le C.$$
+      </li>
+      <li><strong>Сохранение знака (локальная отделимость от нуля):</strong> если $b \neq 0$, то существует $\mathring{U}_\delta(x_0)$, в которой $f(x)$ сохраняет знак числа $b$ (более точно: $|f(x)| \gt \dfrac{|b|}{2}$ при всех $x \in \mathring{U}_\delta(x_0) \cap D(f)$). В частности, если $b \gt 0$, то $f(x) \gt 0$ в $\mathring{U}_\delta(x_0)$; если $b \lt 0$, то $f(x) \lt 0$.</li>
+      <li><strong>Предел постоянной:</strong> если $f(x) = c = \text{const}$ в $\mathring{U}(x_0)$, то $\lim\limits_{x \to x_0} c = c$.</li>
+    </ol>
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Доказательства свойств 1, 2 и 3</summary>
+  <p><strong>1. Единственность.</strong> Допустим, $\lim\limits_{x \to x_0} f(x) = b$ и $\lim\limits_{x \to x_0} f(x) = c$, причём $b \neq c$. Выберем $\varepsilon = \dfrac{|b - c|}{2} \gt 0$ — тогда окрестности $U_\varepsilon(b)$ и $U_\varepsilon(c)$ не пересекаются: $U_\varepsilon(b) \cap U_\varepsilon(c) = \varnothing$. По определению предела найдутся $\delta_1, \delta_2 \gt 0$ такие, что $f(x) \in U_\varepsilon(b)$ при $x \in \mathring{U}_{\delta_1}(x_0)$ и $f(x) \in U_\varepsilon(c)$ при $x \in \mathring{U}_{\delta_2}(x_0)$. Положим $\delta = \min\{\delta_1, \delta_2\}$: для $x \in \mathring{U}_\delta(x_0)$ значение $f(x)$ должно лежать одновременно в $U_\varepsilon(b)$ и $U_\varepsilon(c)$ — противоречие. Значит, $b = c$.</p>
+  <p><strong>2. Локальная ограниченность.</strong> В определении предела положим $\varepsilon = 1$. Тогда $\exists \delta \gt 0$ такое, что $\forall x \in \mathring{U}_\delta(x_0) \cap D(f)\colon |f(x) - b| \lt 1$. По неравенству треугольника:</p>
+  $$|f(x)| = |(f(x) - b) + b| \le |f(x) - b| + |b| \lt 1 + |b| = C.$$
+  <p><strong>3. Сохранение знака.</strong> Так как $b \neq 0$, возьмём $\varepsilon = \dfrac{|b|}{2} \gt 0$. Найдётся $\delta \gt 0$ такое, что $\forall x \in \mathring{U}_\delta(x_0) \cap D(f)$ выполняется $|f(x) - b| \lt \dfrac{|b|}{2}$, то есть $b - \dfrac{|b|}{2} \lt f(x) \lt b + \dfrac{|b|}{2}$. Если $b \gt 0$, то $f(x) \gt \dfrac{b}{2} \gt 0$; если $b \lt 0$, то $f(x) \lt \dfrac{b}{2} \lt 0$ (в обоих случаях $|f(x)| \gt \dfrac{|b|}{2}$).</p>
+</details>
+`
+});
+Object.assign(window.NOTES_CONTENT, {
+  17: String.raw`
+<ul>
+  <li><strong>Теорема (об арифметических операциях).</strong> Пусть функции $f(x)$ и $g(x)$ определены в некоторой проколотой окрестности $\mathring{U}(x_0)$ и имеют конечные пределы: $\lim\limits_{x \to x_0} f(x) = b$ и $\lim\limits_{x \to x_0} g(x) = c$ ($b, c \in \mathbb{R}$). Тогда в точке $x_0$ существуют пределы их суммы, разности, произведения и частного (при $c \neq 0$), причём:
+    <ol>
+      <li>$\lim\limits_{x \to x_0} \big(f(x) \pm g(x)\big) = \lim\limits_{x \to x_0} f(x) \pm \lim\limits_{x \to x_0} g(x) = b \pm c$;</li>
+      <li>$\lim\limits_{x \to x_0} \big(f(x) \cdot g(x)\big) = \lim\limits_{x \to x_0} f(x) \cdot \lim\limits_{x \to x_0} g(x) = b \cdot c$ (в частности, постоянный множитель $k$ можно выносить за знак предела: $\lim\limits_{x \to x_0} (k \cdot f(x)) = k \cdot b$);</li>
+      <li>$\lim\limits_{x \to x_0} \dfrac{f(x)}{g(x)} = \dfrac{\lim\limits_{x \to x_0} f(x)}{\lim\limits_{x \to x_0} g(x)} = \dfrac{b}{c}$, если $c \neq 0$ (по свойству сохранения знака $g(x) \neq 0$ в некоторой $\mathring{U}(x_0)$).</li>
+    </ol>
+  </li>
+  <li><strong>Замечание:</strong> все три формулы верны также для односторонних пределов ($x \to x_0 \pm 0$) и пределов на бесконечности ($x \to \infty$, $x \to \pm\infty$).</li>
+</ul>
+<details class="note-details">
+  <summary>Доказательство (по определению Гейне)</summary>
+  <p>Возьмём произвольную последовательность $\{x_n\} \subset \mathring{U}(x_0)$ такую, что $x_n \neq x_0$ и $\lim\limits_{n \to \infty} x_n = x_0$. По определению предела функции по Гейне имеем $\lim\limits_{n \to \infty} f(x_n) = b$ и $\lim\limits_{n \to \infty} g(x_n) = c$.</p>
+  <p>Применяя теорему об арифметических операциях над сходящимися последовательностями (вопрос № 11), получаем:</p>
+  <ul>
+    <li>$\lim\limits_{n \to \infty} \big(f(x_n) \pm g(x_n)\big) = b \pm c$;</li>
+    <li>$\lim\limits_{n \to \infty} \big(f(x_n) \cdot g(x_n)\big) = b \cdot c$;</li>
+    <li>$\lim\limits_{n \to \infty} \dfrac{f(x_n)}{g(x_n)} = \dfrac{b}{c}$ (при $c \neq 0$, так как начиная с некоторого номера $g(x_n) \neq 0$).</li>
+  </ul>
+  <p>Поскольку последовательность $\{x_n\}$ выбиралась произвольно, по определению Гейне те же значения являются пределами соответствующих функций при $x \to x_0$.</p>
+</details>
+<details class="note-details">
+  <summary>Примеры: раскрытие неопределённости $[0/0]$ разложением на множители</summary>
+  <ol>
+    <li><strong>Конечный предел:</strong>
+      $$\lim_{x \to 2} \frac{x^2 - 4}{x^2 - 5x + 6} = \left[\frac{0}{0}\right] = \lim_{x \to 2} \frac{(x - 2)(x + 2)}{(x - 2)(x - 3)} = \lim_{x \to 2} \frac{x + 2}{x - 3} = \frac{4}{-1} = -4.$$
+    </li>
+    <li><strong>Пример из конспекта (исправленный):</strong> разложим многочлены по схеме Горнера при корне $x = 2$: $x^3 - 3x^2 + 4 = (x - 2)^2(x + 1)$ и $x^3 - 6x^2 + 12x - 8 = (x - 2)^3$. Тогда:
+      $$\lim_{x \to 2} \frac{x^3 - 3x^2 + 4}{x^3 - 6x^2 + 12x - 8} = \left[\frac{0}{0}\right] = \lim_{x \to 2} \frac{(x - 2)^2(x + 1)}{(x - 2)^3} = \lim_{x \to 2} \frac{x + 1}{x - 2} = \left[\frac{3}{0}\right] = \infty.$$
+    </li>
+  </ol>
+</details>
+`,
+
+  18: String.raw`
+<ul>
+  <li><strong>Определение:</strong> функция $\alpha(x)$ называется <em>бесконечно малой</em> (б.м.ф.) при $x \to x_0$, если её предел в этой точке равен нулю ($\lim\limits_{x \to x_0} \alpha(x) = 0$):
+    $$\forall \varepsilon \gt 0 \;\; \exists \delta = \delta(\varepsilon) \gt 0 \;\; \forall x \in D(\alpha)\colon \;\; 0 \lt |x - x_0| \lt \delta \implies |\alpha(x)| \lt \varepsilon.$$
+    Аналогично при $x \to \infty$: $\lim\limits_{x \to \infty} \alpha(x) = 0 \iff \forall \varepsilon \gt 0 \; \exists M \gt 0 \; \forall x \in D(\alpha)\colon |x| \gt M \implies |\alpha(x)| \lt \varepsilon$.
+  </li>
+  <li><strong>Лемма (связь предела с б.м.ф.):</strong> число $b$ является пределом функции $f(x)$ при $x \to x_0$ тогда и только тогда, когда в некоторой $\mathring{U}(x_0)$ её можно представить в виде
+    $$\lim_{x \to x_0} f(x) = b \iff f(x) = b + \alpha(x), \qquad \text{где } \alpha(x) \text{ — б.м.ф. при } x \to x_0.$$
+  </li>
+  <li><strong>Свойства бесконечно малых функций</strong> (при одном и том же стремлении $x \to x_0$ или $x \to \infty$):
+    <ol>
+      <li><strong>Сумма и разность:</strong> алгебраическая сумма двух (и любого конечного числа) б.м.ф. есть б.м.ф.</li>
+      <li><strong>Произведение на ограниченную:</strong> произведение б.м.ф. на функцию, ограниченную в некоторой $\mathring{U}(x_0)$ (локально ограниченную), есть б.м.ф.</li>
+      <li><em>Следствия из свойства 2:</em> произведение б.м.ф. на постоянную $c$ есть б.м.ф.; произведение двух (и любого конечного числа) б.м.ф. есть б.м.ф. (так как всякая б.м.ф. имеет конечный предел $0$, а значит локально ограничена).</li>
+    </ol>
+  </li>
+  <li><strong>Замечание о частном:</strong> отношение двух б.м.ф. $\dfrac{\alpha(x)}{\beta(x)}$ представляет собой неопределённость вида $\left[\dfrac{0}{0}\right]$ и может иметь любой предел или не иметь его вовсе.</li>
+</ul>
+<details class="note-details">
+  <summary>Доказательства свойств 1 и 2</summary>
+  <p><strong>1. Сумма/разность.</strong> Пусть $\alpha(x)$ и $\beta(x)$ — б.м.ф. при $x \to x_0$. Зафиксируем $\varepsilon \gt 0$. Найдётся $\delta_1 \gt 0$ такое, что $|\alpha(x)| \lt \dfrac{\varepsilon}{2}$ при $0 \lt |x - x_0| \lt \delta_1$, и $\delta_2 \gt 0$ такое, что $|\beta(x)| \lt \dfrac{\varepsilon}{2}$ при $0 \lt |x - x_0| \lt \delta_2$. Положим $\delta = \min\{\delta_1, \delta_2\}$. Тогда для всех $0 \lt |x - x_0| \lt \delta$:</p>
+  $$|\alpha(x) \pm \beta(x)| \le |\alpha(x)| + |\beta(x)| \lt \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.$$
+  <p><strong>2. Произведение на ограниченную.</strong> Пусть $\alpha(x)$ — б.м.ф. при $x \to x_0$, а $g(x)$ ограничена в некоторой $\mathring{U}_{\delta_1}(x_0)$: $|g(x)| \le C$ ($C \gt 0$). Для любого $\varepsilon \gt 0$ возьмём $\varepsilon_1 = \dfrac{\varepsilon}{C} \gt 0$: найдётся $\delta_2 \gt 0$ такое, что $|\alpha(x)| \lt \dfrac{\varepsilon}{C}$ при $0 \lt |x - x_0| \lt \delta_2$. При $\delta = \min\{\delta_1, \delta_2\}$ для всех $0 \lt |x - x_0| \lt \delta$ получаем:</p>
+  $$|\alpha(x) \cdot g(x)| = |\alpha(x)|\cdot|g(x)| \lt \frac{\varepsilon}{C}\cdot C = \varepsilon.$$
+</details>
+<details class="note-details">
+  <summary>Пример применения свойства 2</summary>
+  <p>Найти $\lim\limits_{x \to 0} x \sin\dfrac{1}{x}$. Функция $\alpha(x) = x$ — б.м.ф. при $x \to 0$, а функция $g(x) = \sin\dfrac{1}{x}$ ограничена ($\left|\sin\dfrac{1}{x}\right| \le 1$ при всех $x \neq 0$). По свойству произведения б.м.ф. на ограниченную функцию получаем $\lim\limits_{x \to 0} x \sin\dfrac{1}{x} = 0$.</p>
+</details>
+`,
+
+  19: String.raw`
+<ul>
+  <li><strong>Бесконечно большая функция (б.б.ф.) при $x \to x_0$:</strong> функция $f(x)$ называется б.б.ф. при $x \to x_0$ ($\lim\limits_{x \to x_0} f(x) = \infty$), если
+    $$\forall E \gt 0 \;\; \exists \delta = \delta(E) \gt 0 \;\; \forall x \in D(f)\colon \;\; 0 \lt |x - x_0| \lt \delta \implies |f(x)| \gt E.$$
+    Частные случаи с определённым знаком:
+    <ul>
+      <li>$\lim\limits_{x \to x_0} f(x) = +\infty \iff \forall E \gt 0 \; \exists \delta \gt 0 \; \forall x \in \mathring{U}_\delta(x_0) \cap D(f)\colon f(x) \gt E$;</li>
+      <li>$\lim\limits_{x \to x_0} f(x) = -\infty \iff \forall E \gt 0 \; \exists \delta \gt 0 \; \forall x \in \mathring{U}_\delta(x_0) \cap D(f)\colon f(x) \lt -E$.</li>
+    </ul>
+  </li>
+  <li><strong>Б.б.ф. при $x \to \infty$:</strong> $\lim\limits_{x \to \infty} f(x) = \infty$, если
+    $$\forall E \gt 0 \;\; \exists M = M(E) \gt 0 \;\; \forall x \in D(f)\colon \;\; |x| \gt M \implies |f(x)| \gt E.$$
+    (Для $x \to +\infty$ условие $|x| \gt M$ заменяется на $x \gt M$, для $x \to -\infty$ — на $x \lt -M$.)
+  </li>
+  <li><strong>Теорема (связь б.б.ф. и б.м.ф.):</strong>
+    <ol>
+      <li>Если $f(x)$ — б.б.ф. при $x \to x_0$ (или $x \to \infty$), то функция $\alpha(x) = \dfrac{1}{f(x)}$ является б.м.ф. при $x \to x_0$ (или $x \to \infty$).</li>
+      <li>Если $\alpha(x)$ — б.м.ф. при $x \to x_0$ (или $x \to \infty$) и $\alpha(x) \neq 0$ в некоторой $\mathring{U}(x_0)$ (или при $|x| \gt M_0$), то функция $f(x) = \dfrac{1}{\alpha(x)}$ является б.б.ф. при $x \to x_0$ (или $x \to \infty$).</li>
+    </ol>
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Доказательство теоремы о связи б.б.ф. и б.м.ф. (для $x \to x_0$)</summary>
+  <p><strong>1. Из б.б.ф. в б.м.ф.:</strong> пусть $\lim\limits_{x \to x_0} f(x) = \infty$. Зафиксируем любое $\varepsilon \gt 0$ и положим $E = \dfrac{1}{\varepsilon} \gt 0$. По определению б.б.ф. $\exists \delta \gt 0$ такое, что $\forall x \in \mathring{U}_\delta(x_0) \cap D(f)$ выполняется $|f(x)| \gt E = \dfrac{1}{\varepsilon}$ (в частности, $f(x) \neq 0$). Отсюда $\left|\dfrac{1}{f(x)}\right| \lt \varepsilon$, значит $\lim\limits_{x \to x_0} \dfrac{1}{f(x)} = 0$.</p>
+  <p><strong>2. Из б.м.ф. в б.б.ф.:</strong> пусть $\lim\limits_{x \to x_0} \alpha(x) = 0$ и $\alpha(x) \neq 0$ в $\mathring{U}_{\delta_0}(x_0)$. Зафиксируем любое $E \gt 0$ и положим $\varepsilon = \dfrac{1}{E} \gt 0$. По определению б.м.ф. $\exists \delta_1 \gt 0$ такое, что $|\alpha(x)| \lt \dfrac{1}{E}$ в $\mathring{U}_{\delta_1}(x_0)$. Положим $\delta = \min\{\delta_0, \delta_1\}$: тогда в $\mathring{U}_\delta(x_0)$ имеем $0 \lt |\alpha(x)| \lt \dfrac{1}{E}$, откуда $\left|\dfrac{1}{\alpha(x)}\right| \gt E$. Значит, $\lim\limits_{x \to x_0} \dfrac{1}{\alpha(x)} = \infty$.</p>
+</details>
+<details class="note-details">
+  <summary>Пример из конспекта: $y = \dfrac{1}{x}$ при $x \to 0$</summary>
+  <p>Зафиксируем произвольное $E \gt 0$. Неравенство $\left|\dfrac{1}{x}\right| \gt E$ при $x \neq 0$ равносильно $0 \lt |x| \lt \dfrac{1}{E}$. Взяв $\delta = \dfrac{1}{E} \gt 0$, получаем, что для всех $0 \lt |x - 0| \lt \delta$ выполнено $\left|\dfrac{1}{x}\right| \gt E$. Значит, $\lim\limits_{x \to 0} \dfrac{1}{x} = \infty$ (при этом односторонние пределы: $\lim\limits_{x \to 0 + 0} \dfrac{1}{x} = +\infty$ и $\lim\limits_{x \to 0 - 0} \dfrac{1}{x} = -\infty$).</p>
+</details>
+`,
+
+  20: String.raw`
+<ul>
+  <li><strong>Теорема 1 (предельный переход в неравенстве для последовательностей):</strong> если последовательности $\{x_n\}$ и $\{y_n\}$ сходятся ($\lim\limits_{n \to \infty} x_n = a$, $\lim\limits_{n \to \infty} y_n = b$) и, начиная с некоторого номера $N_0$, выполняется $x_n \le y_n$ ($\forall n \gt N_0$), то $a \le b$.</li>
+  <li><strong>Теорема 2 (предельный переход в неравенстве для функций):</strong> если существуют конечные пределы $\lim\limits_{x \to x_0} f(x) = b$, $\lim\limits_{x \to x_0} g(x) = c$ и в некоторой проколотой окрестности $\mathring{U}(x_0)$ выполняется $f(x) \le g(x)$, то $b \le c$.</li>
+  <li><strong>Важное замечание:</strong> из строгого неравенства $x_n \lt y_n$ (или $f(x) \lt g(x)$) в пределе всё равно следует <em>нестрогое</em> неравенство $a \le b$ (или $b \le c$). Например, $0 \lt \dfrac{1}{n}$ для всех $n \in \mathbb{N}$, но $\lim\limits_{n \to \infty} 0 = \lim\limits_{n \to \infty} \dfrac{1}{n} = 0$.</li>
+  <li><strong>Теорема 3 (о сжатой переменной для последовательностей):</strong> если, начиная с некоторого номера $N_0$, выполняется двойное неравенство $x_n \le y_n \le z_n$, причём крайние последовательности имеют один и тот же предел $\lim\limits_{n \to \infty} x_n = \lim\limits_{n \to \infty} z_n = a$, то средняя последовательность тоже сходится к этому пределу: $\lim\limits_{n \to \infty} y_n = a$.</li>
+  <li><strong>Теорема 4 (о сжатой переменной для функций):</strong> если в некоторой $\mathring{U}(x_0)$ выполняется $f(x) \le g(x) \le h(x)$, причём $\lim\limits_{x \to x_0} f(x) = \lim\limits_{x \to x_0} h(x) = b$, то $\lim\limits_{x \to x_0} g(x) = b$. <em>(Верно также при $x \to \infty$.)</em></li>
+</ul>
+<details class="note-details">
+  <summary>Доказательства теорем 1 и 3 (для функций доказываются аналогично)</summary>
+  <p><strong>Теорема 1 (от противного).</strong> Предположим, что $a \gt b$, тогда $\varepsilon = \dfrac{a - b}{2} \gt 0$. По определению предела:</p>
+  <ol>
+    <li>$\exists N_1 \in \mathbb{N}$: $\forall n \gt N_1 \implies |x_n - a| \lt \dfrac{a - b}{2} \implies x_n \gt a - \dfrac{a - b}{2} = \dfrac{a + b}{2}$;</li>
+    <li>$\exists N_2 \in \mathbb{N}$: $\forall n \gt N_2 \implies |y_n - b| \lt \dfrac{a - b}{2} \implies y_n \lt b + \dfrac{a - b}{2} = \dfrac{a + b}{2}$.</li>
+  </ol>
+  <p>Возьмём $N = \max\{N_0, N_1, N_2\}$. Тогда для всех $n \gt N$ одновременно $y_n \lt \dfrac{a + b}{2} \lt x_n$, то есть $x_n \gt y_n$ — противоречие с условием $x_n \le y_n$. Значит, $a \le b$.</p>
+  <p><strong>Теорема 3 (о сжатой переменной).</strong> Зафиксируем произвольное $\varepsilon \gt 0$. По определению предела $\exists N_1$: $\forall n \gt N_1 \implies x_n \gt a - \varepsilon$, и $\exists N_2$: $\forall n \gt N_2 \implies z_n \lt a + \varepsilon$. Положим $N = \max\{N_0, N_1, N_2\}$. Тогда для всех $n \gt N$:</p>
+  $$a - \varepsilon \lt x_n \le y_n \le z_n \lt a + \varepsilon \implies |y_n - a| \lt \varepsilon.$$
+  <p>Следовательно, $\lim\limits_{n \to \infty} y_n = a$. Теоремы 2 и 4 доказываются так же (через $\varepsilon$–$\delta$ либо переходом к последовательностям по Гейне).</p>
+</details>
+<details class="note-details">
+  <summary>Пример применения теоремы о сжатой переменной</summary>
+  <p>Найти $\lim\limits_{n \to \infty} \dfrac{\sin n}{n}$. Так как $-1 \le \sin n \le 1$, делим на $n \gt 0$:</p>
+  $$-\frac{1}{n} \le \frac{\sin n}{n} \le \frac{1}{n}.$$
+  <p>Поскольку $\lim\limits_{n \to \infty} \left(-\dfrac{1}{n}\right) = \lim\limits_{n \to \infty} \dfrac{1}{n} = 0$, по теореме о сжатой переменной $\lim\limits_{n \to \infty} \dfrac{\sin n}{n} = 0$.</p>
+</details>
+`
+});
+Object.assign(window.NOTES_CONTENT, {
+  21: String.raw`
+<ul>
+  <li><strong>Сложная функция (композиция):</strong> функция $y = f(u(x))$, где внутренняя функция $u = u(x)$ переводит $x$ в $u$, а внешняя $y = f(u)$ переводит $u$ в $y$.</li>
+  <li><strong>Теорема (о пределе сложной функции).</strong> Пусть выполнены три условия:
+    <ol>
+      <li>существует конечный предел внутренней функции $\lim\limits_{x \to x_0} u(x) = u_0$;</li>
+      <li>в некоторой проколотой окрестности $\mathring{U}(x_0)$ выполняется $u(x) \neq u_0$;</li>
+      <li>существует конечный предел внешней функции $\lim\limits_{u \to u_0} f(u) = b$.</li>
+    </ol>
+    Тогда существует предел сложной функции $f(u(x))$ при $x \to x_0$, и он равен $b$:
+    $$\lim_{x \to x_0} f\big(u(x)\big) = \lim_{u \to u_0} f(u) = b.$$
+  </li>
+  <li><strong>Замечания:</strong>
+    <ul>
+      <li>условие $u(x) \neq u_0$ можно отбросить, если внешняя функция определена в точке $u_0$ и $\lim\limits_{u \to u_0} f(u) = f(u_0)$ (т. е. $f$ непрерывна в $u_0$);</li>
+      <li>теорема остаётся верной, если $x_0$ или $u_0$ заменить на $\infty$ ($\pm\infty$), а также для односторонних пределов;</li>
+      <li>на практике теорема обосновывает <strong>замену переменной под знаком предела</strong>.</li>
+    </ul>
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Доказательство (по Коши)</summary>
+  <p>Зафиксируем произвольное $\varepsilon \gt 0$. Так как $\lim\limits_{u \to u_0} f(u) = b$, существует $\sigma \gt 0$ такое, что при всех $u$ из $0 \lt |u - u_0| \lt \sigma$ выполняется $|f(u) - b| \lt \varepsilon$.</p>
+  <p>Так как $\lim\limits_{x \to x_0} u(x) = u_0$, для этого числа $\sigma \gt 0$ найдётся $\delta_1 \gt 0$ такое, что при $0 \lt |x - x_0| \lt \delta_1$ выполняется $|u(x) - u_0| \lt \sigma$. По условию также существует $\delta_2 \gt 0$, при котором $u(x) \neq u_0$ для всех $0 \lt |x - x_0| \lt \delta_2$.</p>
+  <p>Положим $\delta = \min\{\delta_1, \delta_2\} \gt 0$. Тогда для всех $0 \lt |x - x_0| \lt \delta$ одновременно имеем $0 \lt |u(x) - u_0| \lt \sigma$, откуда $|f(u(x)) - b| \lt \varepsilon$. Значит, $\lim\limits_{x \to x_0} f(u(x)) = b$.</p>
+</details>
+<details class="note-details">
+  <summary>Пример замены переменной</summary>
+  <p>Вычислить $\lim\limits_{x \to 1} \dfrac{\sqrt{x} - 1}{x - 1}$. Сделаем замену $u(x) = \sqrt{x}$: при $x \to 1$ имеем $u \to 1$, причём $u(x) \neq 1$ при $x \neq 1$ и $x = u^2$. По теореме о пределе сложной функции:</p>
+  $$\lim_{x \to 1} \frac{\sqrt{x} - 1}{x - 1} = \lim_{u \to 1} \frac{u - 1}{u^2 - 1} = \lim_{u \to 1} \frac{1}{u + 1} = \frac{1}{2}.$$
+</details>
+`,
+
+  22: String.raw`
+<ul>
+  <li><strong>Теорема (первый замечательный предел):</strong> раскрывает неопределённость вида $\left[\dfrac{0}{0}\right]$ (аргумент $x$ — в радианах):
+    $$\lim_{x \to 0} \frac{\sin x}{x} = 1.$$
+  </li>
+  <li><strong>Основные следствия:</strong>
+    <ol>
+      <li>$\lim\limits_{x \to 0} \dfrac{\operatorname{tg} x}{x} = 1$;</li>
+      <li>$\lim\limits_{x \to 0} \dfrac{\arcsin x}{x} = 1$;</li>
+      <li>$\lim\limits_{x \to 0} \dfrac{\operatorname{arctg} x}{x} = 1$;</li>
+      <li>$\lim\limits_{x \to 0} \dfrac{1 - \cos x}{x^2} = \dfrac{1}{2}$;</li>
+      <li><strong>Обобщение для б.м.ф.:</strong> если $\alpha(x) \to 0$ при $x \to x_0$ (и $\alpha(x) \neq 0$ в $\mathring{U}(x_0)$), то
+        $$\lim_{x \to x_0} \frac{\sin \alpha(x)}{\alpha(x)} = 1$$
+        (аналогично для $\operatorname{tg}\alpha(x)$, $\arcsin\alpha(x)$, $\operatorname{arctg}\alpha(x)$ и $\dfrac{1 - \cos\alpha(x)}{\alpha^2(x)} \to \dfrac{1}{2}$).
+      </li>
+    </ol>
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Доказательство первого замечательного предела и следствий</summary>
+  <p><strong>Основная формула.</strong> Рассмотрим окружность радиуса $R$ с центром $O$ и центральным углом $\angle AOB = x$, где $0 \lt x \lt \dfrac{\pi}{2}$. Проведём касательную в точке $A$ до пересечения с продолжением радиуса $OB$ в точке $C$ (тогда длина касательного отрезка $AC = R\operatorname{tg} x$). Сравним площади треугольника $OAB$, кругового сектора $OAB$ и прямоугольного треугольника $OAC$:</p>
+  $$S_{\triangle OAB} \lt S_{\text{сект. } OAB} \lt S_{\triangle OAC} \implies \frac{1}{2}R^2\sin x \lt \frac{1}{2}R^2 x \lt \frac{1}{2}R^2\operatorname{tg} x.$$
+  <p>Разделим неравенство на $\dfrac{1}{2}R^2\sin x \gt 0$ и перейдём к обратным величинам:</p>
+  $$1 \lt \frac{x}{\sin x} \lt \frac{1}{\cos x} \implies \cos x \lt \frac{\sin x}{x} \lt 1.$$
+  <p>Так как функции $\cos x$ и $\dfrac{\sin x}{x}$ чётные, это же неравенство выполняется и при $-\dfrac{\pi}{2} \lt x \lt 0$, то есть для всех $0 \lt |x| \lt \dfrac{\pi}{2}$. Поскольку $\lim\limits_{x \to 0} \cos x = 1$ и $\lim\limits_{x \to 0} 1 = 1$, по теореме о сжатой переменной $\lim\limits_{x \to 0} \dfrac{\sin x}{x} = 1$.</p>
+  <p><strong>Следствия:</strong></p>
+  <ul>
+    <li>$\lim\limits_{x \to 0} \dfrac{\operatorname{tg} x}{x} = \lim\limits_{x \to 0} \dfrac{\sin x}{x}\cdot\dfrac{1}{\cos x} = 1 \cdot 1 = 1$.</li>
+    <li>Для $\arcsin x$ делаем замену $t = \arcsin x$ ($t \to 0$ при $x \to 0$, $x = \sin t$): $\lim\limits_{x \to 0} \dfrac{\arcsin x}{x} = \lim\limits_{t \to 0} \dfrac{t}{\sin t} = 1$. Для $\operatorname{arctg} x$ аналогично через $t = \operatorname{arctg} x$.</li>
+    <li>$\lim\limits_{x \to 0} \dfrac{1 - \cos x}{x^2} = \lim\limits_{x \to 0} \dfrac{2\sin^2\frac{x}{2}}{x^2} = \lim\limits_{x \to 0} \dfrac{1}{2}\left(\dfrac{\sin\frac{x}{2}}{\frac{x}{2}}\right)^2 = \dfrac{1}{2}$.</li>
+  </ul>
+</details>
+<details class="note-details">
+  <summary>Пример из конспекта</summary>
+  <p>Применяем формулу разности косинусов и понижения степени, затем сводим к первому замечательному пределу:</p>
+  $$\lim_{x \to 0} \frac{\cos x - \cos 3x}{1 - \cos 8x} = \left[\frac{0}{0}\right] = \lim_{x \to 0} \frac{2\sin 2x \cdot \sin x}{2\sin^2 4x} = \lim_{x \to 0} \left(\frac{\sin 2x}{2x} \cdot \frac{\sin x}{x} \cdot \left(\frac{4x}{\sin 4x}\right)^2 \cdot \frac{2x^2}{16x^2}\right) = 1 \cdot 1 \cdot 1^2 \cdot \frac{1}{8} = \frac{1}{8}.$$
+</details>
+`,
+
+  23: String.raw`
+<ul>
+  <li><strong>Теорема (второй замечательный предел):</strong> раскрывает неопределённость вида $[1^\infty]$:
+    $$\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e.$$
+  </li>
+  <li><strong>Основные следствия:</strong>
+    <ol>
+      <li><strong>При $x \to 0$</strong> (замена $t = \dfrac{1}{x}$, тогда $t \to \infty$):
+        $$\lim_{x \to 0} (1 + x)^{\frac{1}{x}} = e.$$
+      </li>
+      <li><strong>Обобщение для б.м.ф. и б.б.ф.:</strong> если $\alpha(x)$ — б.м.ф. при $x \to x_0$ ($\alpha(x) \neq 0$ в $\mathring{U}(x_0)$), а $A(x)$ — б.б.ф. при $x \to x_0$, то
+        $$\lim_{x \to x_0} \big(1 + \alpha(x)\big)^{\frac{1}{\alpha(x)}} = e, \qquad \lim_{x \to x_0} \left(1 + \frac{1}{A(x)}\right)^{A(x)} = e.$$
+      </li>
+    </ol>
+  </li>
+</ul>
+<details class="note-details">
+  <summary>Доказательство (случаи $x \to +\infty$ и $x \to -\infty$)</summary>
+  <p><strong>1. Случай $x \to +\infty$ (по Гейне).</strong> Возьмём произвольную последовательность $x_n \to +\infty$ (начиная с некоторого номера $x_n \ge 1$). Обозначим целую часть $k_n = [x_n] \in \mathbb{N}$: тогда $k_n \le x_n \lt k_n + 1$ и $k_n \to +\infty$. Отсюда $\dfrac{1}{k_n + 1} \lt \dfrac{1}{x_n} \le \dfrac{1}{k_n}$, и так как основания больше $1$:</p>
+  $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} \lt \left(1 + \frac{1}{x_n}\right)^{x_n} \lt \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
+  <p>Найдём пределы крайних последовательностей, опираясь на определение числа $e$ (вопрос № 14):</p>
+  <ul>
+    <li>слева: $\left(1 + \dfrac{1}{k_n + 1}\right)^{k_n} = \left(1 + \dfrac{1}{k_n + 1}\right)^{k_n + 1} \cdot \left(1 + \dfrac{1}{k_n + 1}\right)^{-1} \xrightarrow[n \to \infty]{} e \cdot 1 = e$;</li>
+    <li>справа: $\left(1 + \dfrac{1}{k_n}\right)^{k_n + 1} = \left(1 + \dfrac{1}{k_n}\right)^{k_n} \cdot \left(1 + \dfrac{1}{k_n}\right) \xrightarrow[n \to \infty]{} e \cdot 1 = e$.</li>
+  </ul>
+  <p>По теореме о сжатой переменной $\lim\limits_{n \to \infty} \left(1 + \dfrac{1}{x_n}\right)^{x_n} = e$, значит по Гейне $\lim\limits_{x \to +\infty} \left(1 + \dfrac{1}{x}\right)^x = e$.</p>
+  <p><strong>2. Случай $x \to -\infty$.</strong> Сделаем замену $y = -x$: тогда $y \to +\infty$ (при $y \gt 1$) и $x = -y$:</p>
+  $$\lim_{x \to -\infty} \left(1 + \frac{1}{x}\right)^x = \lim_{y \to +\infty} \left(1 - \frac{1}{y}\right)^{-y} = \lim_{y \to +\infty} \left(\frac{y}{y - 1}\right)^y = \lim_{y \to +\infty} \left(1 + \frac{1}{y - 1}\right)^{y - 1} \cdot \left(1 + \frac{1}{y - 1}\right) = e \cdot 1 = e.$$
+  <p>Поскольку пределы при $x \to +\infty$ и $x \to -\infty$ существуют и равны $e$, получаем $\lim\limits_{x \to \infty} \left(1 + \dfrac{1}{x}\right)^x = e$.</p>
+</details>
+<details class="note-details">
+  <summary>Пример применения</summary>
+  <p>Раскрытие неопределённости $[1^\infty]$ при $x \to 0$:</p>
+  $$\lim_{x \to 0} (1 + 3x)^{\frac{2}{x}} = \lim_{x \to 0} \left[(1 + 3x)^{\frac{1}{3x}}\right]^6 = e^6.$$
+</details>
+`
+});
