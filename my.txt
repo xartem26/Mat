@@ -1,110 +1,113 @@
 Object.assign(window.NOTES_CONTENT, {
-  21: String.raw`
+  24: String.raw`
 <ul>
-  <li><strong>Сложная функция (композиция):</strong> функция $y = f(u(x))$, где внутренняя функция $u = u(x)$ переводит $x$ в $u$, а внешняя $y = f(u)$ переводит $u$ в $y$.</li>
-  <li><strong>Теорема (о пределе сложной функции).</strong> Пусть выполнены три условия:
+  <li><strong>Определение 1 (через предел):</strong> функция $y = f(x)$ называется <em>непрерывной в точке $x_0$</em>, если выполнены три условия:
     <ol>
-      <li>существует конечный предел внутренней функции $\lim\limits_{x \to x_0} u(x) = u_0$;</li>
-      <li>в некоторой проколотой окрестности $\mathring{U}(x_0)$ выполняется $u(x) \neq u_0$;</li>
-      <li>существует конечный предел внешней функции $\lim\limits_{u \to u_0} f(u) = b$.</li>
+      <li>$f(x)$ определена в точке $x_0$ и некоторой её окрестности $U(x_0)$;</li>
+      <li>существует конечный предел $\lim\limits_{x \to x_0} f(x)$;</li>
+      <li>этот предел равен значению функции в точке $x_0$:
+        $$\lim_{x \to x_0} f(x) = f(x_0).$$
+      </li>
     </ol>
-    Тогда существует предел сложной функции $f(u(x))$ при $x \to x_0$, и он равен $b$:
-    $$\lim_{x \to x_0} f\big(u(x)\big) = \lim_{u \to u_0} f(u) = b.$$
   </li>
-  <li><strong>Замечания:</strong>
+  <li><strong>Определение 2 (по Коши, на языке $\varepsilon$–$\delta$):</strong> функция $f(x)$, определённая в $U(x_0)$, непрерывна в точке $x_0$, если
+    $$\forall \varepsilon \gt 0 \;\; \exists \delta = \delta(\varepsilon) \gt 0 \;\; \forall x \in D(f)\colon \;\; |x - x_0| \lt \delta \implies |f(x) - f(x_0)| \lt \varepsilon.$$
+  </li>
+  <li><strong>Определение 3 (через приращения):</strong> пусть $\Delta x = x - x_0$ — <em>приращение аргумента</em>, а $\Delta f = \Delta y = f(x_0 + \Delta x) - f(x_0)$ — соответствующее <em>приращение функции</em>. Функция $f(x)$ непрерывна в точке $x_0$ тогда и только тогда, когда бесконечно малому приращению аргумента соответствует бесконечно малое приращение функции:
+    $$\lim_{\Delta x \to 0} \Delta f = 0 \quad \Longleftrightarrow \quad \lim_{\Delta x \to 0} \big(f(x_0 + \Delta x) - f(x_0)\big) = 0.$$
+    <em>(Все три определения равносильны.)</em>
+  </li>
+  <li><strong>Односторонняя непрерывность:</strong>
     <ul>
-      <li>условие $u(x) \neq u_0$ можно отбросить, если внешняя функция определена в точке $u_0$ и $\lim\limits_{u \to u_0} f(u) = f(u_0)$ (т. е. $f$ непрерывна в $u_0$);</li>
-      <li>теорема остаётся верной, если $x_0$ или $u_0$ заменить на $\infty$ ($\pm\infty$), а также для односторонних пределов;</li>
-      <li>на практике теорема обосновывает <strong>замену переменной под знаком предела</strong>.</li>
+      <li><em>Непрерывность справа</em> в точке $x_0$: $f(x)$ определена в $[x_0;\, x_0 + \delta)$ и $\lim\limits_{x \to x_0 + 0} f(x) = f(x_0)$ (т. е. $f(x_0 + 0) = f(x_0)$).</li>
+      <li><em>Непрерывность слева</em> в точке $x_0$: $f(x)$ определена в $(x_0 - \delta;\, x_0]$ и $\lim\limits_{x \to x_0 - 0} f(x) = f(x_0)$ (т. е. $f(x_0 - 0) = f(x_0)$).</li>
     </ul>
   </li>
+  <li><strong>Теорема (критерий непрерывности):</strong> функция $f(x)$ непрерывна в точке $x_0$ тогда и только тогда, когда она непрерывна в этой точке одновременно справа и слева:
+    $$f(x_0 - 0) = f(x_0 + 0) = f(x_0).$$
+  </li>
+  <li><strong>Непрерывность на промежутке:</strong> функция непрерывна на интервале $(a; b)$, если она непрерывна в каждой его точке; непрерывна на отрезке $[a; b]$, если она непрерывна на $(a; b)$, непрерывна справа в точке $a$ и непрерывна слева в точке $b$.</li>
 </ul>
 <details class="note-details">
-  <summary>Доказательство (по Коши)</summary>
-  <p>Зафиксируем произвольное $\varepsilon \gt 0$. Так как $\lim\limits_{u \to u_0} f(u) = b$, существует $\sigma \gt 0$ такое, что при всех $u$ из $0 \lt |u - u_0| \lt \sigma$ выполняется $|f(u) - b| \lt \varepsilon$.</p>
-  <p>Так как $\lim\limits_{x \to x_0} u(x) = u_0$, для этого числа $\sigma \gt 0$ найдётся $\delta_1 \gt 0$ такое, что при $0 \lt |x - x_0| \lt \delta_1$ выполняется $|u(x) - u_0| \lt \sigma$. По условию также существует $\delta_2 \gt 0$, при котором $u(x) \neq u_0$ для всех $0 \lt |x - x_0| \lt \delta_2$.</p>
-  <p>Положим $\delta = \min\{\delta_1, \delta_2\} \gt 0$. Тогда для всех $0 \lt |x - x_0| \lt \delta$ одновременно имеем $0 \lt |u(x) - u_0| \lt \sigma$, откуда $|f(u(x)) - b| \lt \varepsilon$. Значит, $\lim\limits_{x \to x_0} f(u(x)) = b$.</p>
-</details>
-<details class="note-details">
-  <summary>Пример замены переменной</summary>
-  <p>Вычислить $\lim\limits_{x \to 1} \dfrac{\sqrt{x} - 1}{x - 1}$. Сделаем замену $u(x) = \sqrt{x}$: при $x \to 1$ имеем $u \to 1$, причём $u(x) \neq 1$ при $x \neq 1$ и $x = u^2$. По теореме о пределе сложной функции:</p>
-  $$\lim_{x \to 1} \frac{\sqrt{x} - 1}{x - 1} = \lim_{u \to 1} \frac{u - 1}{u^2 - 1} = \lim_{u \to 1} \frac{1}{u + 1} = \frac{1}{2}.$$
+  <summary>Пример из конспекта: доказать по Коши непрерывность $f(x) = 3x^2 - 2$ в $x_0 = -1$</summary>
+  <p>Вычислим $f(-1) = 3(-1)^2 - 2 = 1$. Зафиксируем произвольное $\varepsilon \gt 0$ и оценим разность:</p>
+  $$|f(x) - f(-1)| = |(3x^2 - 2) - 1| = |3x^2 - 3| = 3|x - 1|\cdot|x + 1|.$$
+  <p>Обозначим $t = |x + 1| = |x - (-1)| \ge 0$. Тогда $|x - 1| = |(x + 1) - 2| \le |x + 1| + 2 = t + 2$, откуда $|f(x) - f(-1)| \le 3t(t + 2)$.</p>
+  <p>Потребуем $3t^2 + 6t \lt \varepsilon \iff 3t^2 + 6t - \varepsilon \lt 0$. Корни квадратного уравнения: $t_{1,2} = -1 \pm \sqrt{1 + \dfrac{\varepsilon}{3}}$. Так как ветви параболы направлены вверх и $t \ge 0$, неравенство выполняется при $0 \le t \lt -1 + \sqrt{1 + \dfrac{\varepsilon}{3}}$.</p>
+  <p>Выбираем $\delta = -1 + \sqrt{1 + \dfrac{\varepsilon}{3}} \gt 0$. Тогда $\forall x\colon |x - (-1)| \lt \delta \implies |f(x) - f(-1)| \lt \varepsilon$. Следовательно, функция непрерывна в точке $x_0 = -1$.</p>
 </details>
 `,
 
-  22: String.raw`
+  25: String.raw`
 <ul>
-  <li><strong>Теорема (первый замечательный предел):</strong> раскрывает неопределённость вида $\left[\dfrac{0}{0}\right]$ (аргумент $x$ — в радианах):
-    $$\lim_{x \to 0} \frac{\sin x}{x} = 1.$$
-  </li>
-  <li><strong>Основные следствия:</strong>
+  <li><strong>Определение:</strong> точка $x_0$ называется <em>точкой разрыва</em> функции $f(x)$, если функция определена в некоторой проколотой окрестности $\mathring{U}(x_0)$, но не является непрерывной в $x_0$ (нарушено хотя бы одно из трёх условий непрерывности).</li>
+  <li><strong>Классификация точек разрыва:</strong>
     <ol>
-      <li>$\lim\limits_{x \to 0} \dfrac{\operatorname{tg} x}{x} = 1$;</li>
-      <li>$\lim\limits_{x \to 0} \dfrac{\arcsin x}{x} = 1$;</li>
-      <li>$\lim\limits_{x \to 0} \dfrac{\operatorname{arctg} x}{x} = 1$;</li>
-      <li>$\lim\limits_{x \to 0} \dfrac{1 - \cos x}{x^2} = \dfrac{1}{2}$;</li>
-      <li><strong>Обобщение для б.м.ф.:</strong> если $\alpha(x) \to 0$ при $x \to x_0$ (и $\alpha(x) \neq 0$ в $\mathring{U}(x_0)$), то
-        $$\lim_{x \to x_0} \frac{\sin \alpha(x)}{\alpha(x)} = 1$$
-        (аналогично для $\operatorname{tg}\alpha(x)$, $\arcsin\alpha(x)$, $\operatorname{arctg}\alpha(x)$ и $\dfrac{1 - \cos\alpha(x)}{\alpha^2(x)} \to \dfrac{1}{2}$).
+      <li><strong>Точка разрыва I рода</strong> — существуют оба <em>конечных</em> односторонних предела $f(x_0 - 0)$ и $f(x_0 + 0)$:
+        <ul>
+          <li><em>Устранимый разрыв:</em> односторонние пределы равны, т. е. существует конечный $\lim\limits_{x \to x_0} f(x) = A \in \mathbb{R}$, но либо $f(x_0)$ не определена, либо $f(x_0) \neq A$. Разрыв можно «устранить», доопределив (или переопределив) функцию в точке: $f(x_0) = A$.</li>
+          <li><em>Точка конечного скачка:</em> конечные односторонние пределы существуют, но не равны: $f(x_0 - 0) \neq f(x_0 + 0)$. Величина скачка функции в точке $x_0$ равна $|f(x_0 + 0) - f(x_0 - 0)|$.</li>
+        </ul>
+      </li>
+      <li><strong>Точка разрыва II рода</strong> — хотя бы один из односторонних пределов не существует или равен бесконечности:
+        <ul>
+          <li><em>Точка бесконечного скачка:</em> хотя бы один из односторонних пределов равен $\infty$ ($+\infty$ или $-\infty$).</li>
+          <li><em>Точка неопределённости (существенный разрыв):</em> хотя бы один из односторонних пределов вообще не существует (ни конечный, ни бесконечный).</li>
+        </ul>
       </li>
     </ol>
   </li>
 </ul>
 <details class="note-details">
-  <summary>Доказательство первого замечательного предела и следствий</summary>
-  <p><strong>Основная формула.</strong> Рассмотрим окружность радиуса $R$ с центром $O$ и центральным углом $\angle AOB = x$, где $0 \lt x \lt \dfrac{\pi}{2}$. Проведём касательную в точке $A$ до пересечения с продолжением радиуса $OB$ в точке $C$ (тогда длина касательного отрезка $AC = R\operatorname{tg} x$). Сравним площади треугольника $OAB$, кругового сектора $OAB$ и прямоугольного треугольника $OAC$:</p>
-  $$S_{\triangle OAB} \lt S_{\text{сект. } OAB} \lt S_{\triangle OAC} \implies \frac{1}{2}R^2\sin x \lt \frac{1}{2}R^2 x \lt \frac{1}{2}R^2\operatorname{tg} x.$$
-  <p>Разделим неравенство на $\dfrac{1}{2}R^2\sin x \gt 0$ и перейдём к обратным величинам:</p>
-  $$1 \lt \frac{x}{\sin x} \lt \frac{1}{\cos x} \implies \cos x \lt \frac{\sin x}{x} \lt 1.$$
-  <p>Так как функции $\cos x$ и $\dfrac{\sin x}{x}$ чётные, это же неравенство выполняется и при $-\dfrac{\pi}{2} \lt x \lt 0$, то есть для всех $0 \lt |x| \lt \dfrac{\pi}{2}$. Поскольку $\lim\limits_{x \to 0} \cos x = 1$ и $\lim\limits_{x \to 0} 1 = 1$, по теореме о сжатой переменной $\lim\limits_{x \to 0} \dfrac{\sin x}{x} = 1$.</p>
-  <p><strong>Следствия:</strong></p>
-  <ul>
-    <li>$\lim\limits_{x \to 0} \dfrac{\operatorname{tg} x}{x} = \lim\limits_{x \to 0} \dfrac{\sin x}{x}\cdot\dfrac{1}{\cos x} = 1 \cdot 1 = 1$.</li>
-    <li>Для $\arcsin x$ делаем замену $t = \arcsin x$ ($t \to 0$ при $x \to 0$, $x = \sin t$): $\lim\limits_{x \to 0} \dfrac{\arcsin x}{x} = \lim\limits_{t \to 0} \dfrac{t}{\sin t} = 1$. Для $\operatorname{arctg} x$ аналогично через $t = \operatorname{arctg} x$.</li>
-    <li>$\lim\limits_{x \to 0} \dfrac{1 - \cos x}{x^2} = \lim\limits_{x \to 0} \dfrac{2\sin^2\frac{x}{2}}{x^2} = \lim\limits_{x \to 0} \dfrac{1}{2}\left(\dfrac{\sin\frac{x}{2}}{\frac{x}{2}}\right)^2 = \dfrac{1}{2}$.</li>
-  </ul>
-</details>
-<details class="note-details">
-  <summary>Пример из конспекта</summary>
-  <p>Применяем формулу разности косинусов и понижения степени, затем сводим к первому замечательному пределу:</p>
-  $$\lim_{x \to 0} \frac{\cos x - \cos 3x}{1 - \cos 8x} = \left[\frac{0}{0}\right] = \lim_{x \to 0} \frac{2\sin 2x \cdot \sin x}{2\sin^2 4x} = \lim_{x \to 0} \left(\frac{\sin 2x}{2x} \cdot \frac{\sin x}{x} \cdot \left(\frac{4x}{\sin 4x}\right)^2 \cdot \frac{2x^2}{16x^2}\right) = 1 \cdot 1 \cdot 1^2 \cdot \frac{1}{8} = \frac{1}{8}.$$
+  <summary>Примеры из конспекта на все 4 типа разрывов</summary>
+  <ol>
+    <li><strong>Устранимый разрыв:</strong> $f(x) = \dfrac{x^3 - 2x^2 - 8x}{x}$ в точке $x_0 = 0$. Значение $f(0)$ не определено, но
+      $$\lim_{x \to 0} \frac{x(x^2 - 2x - 8)}{x} = \lim_{x \to 0} (x^2 - 2x - 8) = -8.$$
+      Если доопределить $f(0) = -8$, функция станет непрерывной в $x_0 = 0$.
+    </li>
+    <li><strong>Конечный скачок:</strong> $f(x) = \begin{cases} 3x - 2, & x \lt 3, \\ x^2 - 7, & x \ge 3 \end{cases}$ в точке $x_0 = 3$. Находим односторонние пределы:
+      $$f(3 - 0) = \lim_{x \to 3 - 0} (3x - 2) = 7, \qquad f(3 + 0) = \lim_{x \to 3 + 0} (x^2 - 7) = 2.$$
+      Так как пределы конечны и $7 \neq 2$, $x_0 = 3$ — точка конечного скачка (разрыв I рода, скачок равен $5$).
+    </li>
+    <li><strong>Бесконечный скачок:</strong> $f(x) = \dfrac{1}{x - 2}$ в точке $x_0 = 2$: $f(2 - 0) = -\infty$, $f(2 + 0) = +\infty$ (разрыв II рода).</li>
+    <li><strong>Точка неопределённости:</strong> $f(x) = \cos\dfrac{2}{x}$ (или $f(x) = \sin\dfrac{1}{x}$) в точке $x_0 = 0$. При $x \to 0 \pm 0$ функция бесконечно колеблется между $-1$ и $1$, односторонние пределы не существуют (разрыв II рода).</li>
+  </ol>
 </details>
 `,
 
-  23: String.raw`
+  26: String.raw`
 <ul>
-  <li><strong>Теорема (второй замечательный предел):</strong> раскрывает неопределённость вида $[1^\infty]$:
-    $$\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e.$$
-  </li>
-  <li><strong>Основные следствия:</strong>
+  <li><strong>Основные элементарные функции</strong> (6 классов):
     <ol>
-      <li><strong>При $x \to 0$</strong> (замена $t = \dfrac{1}{x}$, тогда $t \to \infty$):
-        $$\lim_{x \to 0} (1 + x)^{\frac{1}{x}} = e.$$
-      </li>
-      <li><strong>Обобщение для б.м.ф. и б.б.ф.:</strong> если $\alpha(x)$ — б.м.ф. при $x \to x_0$ ($\alpha(x) \neq 0$ в $\mathring{U}(x_0)$), а $A(x)$ — б.б.ф. при $x \to x_0$, то
-        $$\lim_{x \to x_0} \big(1 + \alpha(x)\big)^{\frac{1}{\alpha(x)}} = e, \qquad \lim_{x \to x_0} \left(1 + \frac{1}{A(x)}\right)^{A(x)} = e.$$
-      </li>
+      <li>постоянная: $y = C$ ($D = \mathbb{R}$);</li>
+      <li>степенная: $y = x^\alpha$, $\alpha \in \mathbb{R}$;</li>
+      <li>показательная: $y = a^x$, $a \gt 0,\; a \neq 1$ ($D = \mathbb{R}$);</li>
+      <li>логарифмическая: $y = \log_a x$, $a \gt 0,\; a \neq 1$ ($D = (0; +\infty)$);</li>
+      <li>тригонометрические: $\sin x,\; \cos x,\; \operatorname{tg} x,\; \operatorname{ctg} x$;</li>
+      <li>обратные тригонометрические: $\arcsin x,\; \arccos x,\; \operatorname{arctg} x,\; \operatorname{arcctg} x$.</li>
     </ol>
   </li>
+  <li><strong>Теорема 1 (непрерывность основных элементарных функций):</strong> всякая основная элементарная функция непрерывна в каждой точке своей области определения $D(f)$.</li>
+  <li><strong>Теорема 2 (операции над непрерывными функциями):</strong>
+    <ul>
+      <li><em>Арифметические операции:</em> если $f(x)$ и $g(x)$ непрерывны в точке $x_0$, то функции $f(x) \pm g(x)$, $f(x) \cdot g(x)$ и $\dfrac{f(x)}{g(x)}$ (при $g(x_0) \neq 0$) также непрерывны в $x_0$.</li>
+      <li><em>Сложная функция:</em> если $u = \varphi(x)$ непрерывна в $x_0$, а $y = f(u)$ непрерывна в $u_0 = \varphi(x_0)$, то сложная функция $y = f(\varphi(x))$ непрерывна в $x_0$.</li>
+      <li><em>Обратная функция:</em> если $y = f(x)$ строго монотонна и непрерывна на промежутке $I$, то обратная функция $x = f^{-1}(y)$ непрерывна на соответствующем промежутке значений $f(I)$.</li>
+    </ul>
+  </li>
+  <li><strong>Следствие (непрерывность элементарных функций):</strong> всякая <em>элементарная функция</em> (полученная из основных конечным числом арифметических операций и суперпозиций) непрерывна в каждой точке своей области определения. <em>(В частности, для неё предел в любой внутренней точке $D(f)$ равен значению функции: $\lim\limits_{x \to x_0} f(x) = f(x_0)$.)</em></li>
 </ul>
 <details class="note-details">
-  <summary>Доказательство (случаи $x \to +\infty$ и $x \to -\infty$)</summary>
-  <p><strong>1. Случай $x \to +\infty$ (по Гейне).</strong> Возьмём произвольную последовательность $x_n \to +\infty$ (начиная с некоторого номера $x_n \ge 1$). Обозначим целую часть $k_n = [x_n] \in \mathbb{N}$: тогда $k_n \le x_n \lt k_n + 1$ и $k_n \to +\infty$. Отсюда $\dfrac{1}{k_n + 1} \lt \dfrac{1}{x_n} \le \dfrac{1}{k_n}$, и так как основания больше $1$:</p>
-  $$\left(1 + \frac{1}{k_n + 1}\right)^{k_n} \lt \left(1 + \frac{1}{x_n}\right)^{x_n} \lt \left(1 + \frac{1}{k_n}\right)^{k_n + 1}.$$
-  <p>Найдём пределы крайних последовательностей, опираясь на определение числа $e$ (вопрос № 14):</p>
-  <ul>
-    <li>слева: $\left(1 + \dfrac{1}{k_n + 1}\right)^{k_n} = \left(1 + \dfrac{1}{k_n + 1}\right)^{k_n + 1} \cdot \left(1 + \dfrac{1}{k_n + 1}\right)^{-1} \xrightarrow[n \to \infty]{} e \cdot 1 = e$;</li>
-    <li>справа: $\left(1 + \dfrac{1}{k_n}\right)^{k_n + 1} = \left(1 + \dfrac{1}{k_n}\right)^{k_n} \cdot \left(1 + \dfrac{1}{k_n}\right) \xrightarrow[n \to \infty]{} e \cdot 1 = e$.</li>
-  </ul>
-  <p>По теореме о сжатой переменной $\lim\limits_{n \to \infty} \left(1 + \dfrac{1}{x_n}\right)^{x_n} = e$, значит по Гейне $\lim\limits_{x \to +\infty} \left(1 + \dfrac{1}{x}\right)^x = e$.</p>
-  <p><strong>2. Случай $x \to -\infty$.</strong> Сделаем замену $y = -x$: тогда $y \to +\infty$ (при $y \gt 1$) и $x = -y$:</p>
-  $$\lim_{x \to -\infty} \left(1 + \frac{1}{x}\right)^x = \lim_{y \to +\infty} \left(1 - \frac{1}{y}\right)^{-y} = \lim_{y \to +\infty} \left(\frac{y}{y - 1}\right)^y = \lim_{y \to +\infty} \left(1 + \frac{1}{y - 1}\right)^{y - 1} \cdot \left(1 + \frac{1}{y - 1}\right) = e \cdot 1 = e.$$
-  <p>Поскольку пределы при $x \to +\infty$ и $x \to -\infty$ существуют и равны $e$, получаем $\lim\limits_{x \to \infty} \left(1 + \dfrac{1}{x}\right)^x = e$.</p>
-</details>
-<details class="note-details">
-  <summary>Пример применения</summary>
-  <p>Раскрытие неопределённости $[1^\infty]$ при $x \to 0$:</p>
-  $$\lim_{x \to 0} (1 + 3x)^{\frac{2}{x}} = \lim_{x \to 0} \left[(1 + 3x)^{\frac{1}{3x}}\right]^6 = e^6.$$
+  <summary>Схема доказательства непрерывности основных функций (через $\Delta y \to 0$)</summary>
+  <ol>
+    <li><strong>$y = C$ и $y = x$:</strong> для $y = C$ имеем $\Delta y = C - C = 0 \to 0$; для $y = x$ имеем $\Delta y = (x_0 + \Delta x) - x_0 = \Delta x \to 0$ при $\Delta x \to 0$. Отсюда по арифметическим операциям непрерывны все многочлены $P(x)$ и рациональные дроби (там, где знаменатель не равен нулю).</li>
+    <li><strong>$y = \sin x$ и $y = \cos x$:</strong> используя $|\sin t| \le |t|$ (из геометрического вывода первого замечательного предела) и $|\cos\alpha| \le 1$:
+      $$|\Delta y| = |\sin(x_0 + \Delta x) - \sin x_0| = 2\left|\sin\frac{\Delta x}{2}\right|\cdot\left|\cos\left(x_0 + \frac{\Delta x}{2}\right)\right| \le 2\cdot\frac{|\Delta x|}{2}\cdot 1 = |\Delta x| \xrightarrow[\Delta x \to 0]{} 0.$$
+      Для $\cos x$ аналогично (или через $\cos x = \sin\left(x + \frac{\pi}{2}\right)$). Тогда $\operatorname{tg} x = \dfrac{\sin x}{\cos x}$ и $\operatorname{ctg} x = \dfrac{\cos x}{\sin x}$ непрерывны в своих $D(f)$ как частные непрерывных функций.
+    </li>
+    <li><strong>Обратные тригонометрические ($\arcsin x$, $\arccos x$, $\operatorname{arctg} x$, $\operatorname{arcctg} x$):</strong> непрерывны на своих областях определения как обратные к строго монотонным и непрерывным тригонометрическим функциям на соответствующих промежутках.</li>
+    <li><strong>$y = a^x$, $y = \log_a x$, $y = x^\alpha$:</strong> для $y = a^x$ приращение $\Delta y = a^{x_0}(a^{\Delta x} - 1) \to 0$ при $\Delta x \to 0$ (так как $\lim\limits_{\Delta x \to 0} a^{\Delta x} = 1$). Логарифм $y = \log_a x$ непрерывен при $x \gt 0$ как обратная функция к $a^x$. Степенная функция $y = x^\alpha = e^{\alpha \ln x}$ при $x \gt 0$ непрерывна как сложная функция (а для целых и рациональных показателей также на соответствующих частях $D(f)$).</li>
+  </ol>
 </details>
 `
 });
